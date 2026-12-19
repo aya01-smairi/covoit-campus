@@ -1,0 +1,242 @@
+:root{
+  --ink:#1b1340; --violet:#6c47ff; --pink:#ff5c9a; --lime:#d4ff4f; --sky:#7fd8ff;
+  --bg:#f3efff; --card:#fff; --muted:#5d5683; --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:500 16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(#d9cfff 1.5px,transparent 1.5px) 0 0/22px 22px var(--bg)}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;
+  padding:12px 5vw;background:var(--violet);border-bottom:3px solid var(--ink)}
+.top h1{margin:0;font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+.top h1 span{display:inline-block;margin-left:6px;padding:0 9px;border-radius:10px;background:var(--lime);color:var(--ink);transform:rotate(-3deg)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{text-decoration:none;font:inherit;font-weight:700;font-size:.92rem;color:#fff;background:rgba(255,255,255,.14);
+  border:2px solid transparent;border-radius:99px;padding:6px 14px;cursor:pointer}
+nav a:hover{background:rgba(255,255,255,.28)}
+nav a.on{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:28px 5vw 72px}
+h2{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+.muted{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.bar,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 16px}
+.bar,.grid{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);padding:18px;box-shadow:6px 6px 0 var(--ink)}
+label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700}
+input,select,textarea{font:inherit;font-weight:500;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:3px 3px 0 var(--violet)}
+.wide{grid-column:1/-1}
+.btn,.act button{font:inherit;font-weight:800;padding:10px 20px;border:2.5px solid var(--ink);border-radius:99px;
+  background:var(--lime);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover,.act button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active,.act button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.act button.warn{background:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.list{display:grid;gap:22px;margin-top:8px}
+.trip{display:grid;grid-template-columns:120px 1fr auto;gap:8px 20px;background:var(--card);border:2.5px solid var(--ink);
+  border-radius:var(--r);padding:16px 18px 12px 0;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.when{grid-row:1/span 4;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--violet);color:#fff;
+  margin:-16px 0 -12px;border-right:3px dashed var(--lime)}
+.when b{font-size:1.9rem;font-weight:800;color:var(--lime)}
+.when span{font-size:.85rem;font-weight:600;text-transform:capitalize}
+.route{display:grid;gap:2px}
+.stop{display:grid;grid-template-columns:18px 1fr;column-gap:10px}
+.stop strong{font-size:1.1rem}
+.stop i{width:14px;height:14px;margin-top:6px;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink)}
+.stop small{grid-column:2;color:var(--muted)}
+.leg{margin:2px 0 2px 6px;padding-left:16px;border-left:3px dotted var(--violet);font-size:.88rem;font-weight:700;color:var(--violet)}
+.info{text-align:right}
+.info p{margin:0;font-size:.9rem}
+.price{display:inline-block;padding:2px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--lime);
+  font-size:1.5rem!important;font-weight:800;transform:rotate(2deg)}
+.price small{font-size:.75rem;font-weight:600}
+.tags{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.82rem;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;background:#e6deff}
+.tags li:nth-child(2){background:#d3f1ff}
+.tags li:nth-child(3){background:#ffd6e7}
+.tags li:nth-child(4){background:#efffb8}
+.note{grid-column:2/4;margin:0;font-size:.92rem;color:var(--muted)}
+.trip footer{grid-column:2/4;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  border-top:2px dashed var(--ink);padding-top:12px;font-size:.92rem;font-weight:600}
+.act{display:flex;align-items:center;gap:10px}
+.act select{padding:6px 8px}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);background:var(--card);border:2.5px dashed var(--ink);border-radius:var(--r)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);max-width:90vw;background:var(--ink);color:var(--lime);
+  font-weight:700;padding:12px 20px;border:2.5px solid var(--lime);border-radius:99px;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  .trip{grid-template-columns:1fr;padding:0 0 14px}
+  .when{grid-row:auto;flex-direction:row;gap:14px;margin:0;padding:10px;border-right:0;border-bottom:3px dashed var(--lime)}
+  .trip>*:not(.when){margin:0 16px}
+  .info,.tags,.note,.trip footer{grid-column:auto;text-align:left}
+}
+
+/* ===== Objectif 4 : accessibilité, animations légères, états de chargement, menu responsive ===== */
+.skip{position:absolute;left:-999px;top:8px;z-index:30;padding:8px 14px;border-radius:8px;background:var(--lime);color:var(--ink);font-weight:700}
+.skip:focus{left:8px}
+main:focus{outline:none}
+.top h1 a{color:inherit;text-decoration:none}
+.menu-btn{display:none;align-items:center;gap:6px;margin-left:auto;padding:6px 14px;font:inherit;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.14);border:2px solid transparent;border-radius:99px;cursor:pointer}
+
+@keyframes apparition{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes brillance{to{background-position:-200% 0}}
+main>*{animation:apparition .3s ease both}
+.trip{animation:apparition .35s ease both;transition:transform .15s,box-shadow .15s}
+.trip:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+
+.skeleton{height:170px;border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);
+  background:linear-gradient(90deg,#fff 25%,#e6deff 50%,#fff 75%);background-size:200% 100%;animation:brillance 1.4s linear infinite}
+
+.toast-zone{position:fixed;left:50%;bottom:24px;z-index:20;width:max-content;max-width:90vw;transform:translateX(-50%)}
+.toast{margin:0;padding:12px 20px;border:2.5px solid var(--lime);border-radius:var(--r);background:var(--ink);color:var(--lime);
+  font-weight:700;animation:apparition .25s ease both}
+.toast.erreur{background:#7a1237;border-color:var(--pink);color:#fff}
+
+@media (max-width:760px){
+  .menu-btn{display:inline-flex}
+  nav{display:none;width:100%;flex-direction:column}
+  nav.ouvert{display:flex}
+  nav a{padding:10px 14px}
+}
+
+/* ===== Animations remarquables ===== */
+/* Règle d'or : fill-mode "backwards" (et non "both"), sinon l'animation bloque les effets de survol */
+@keyframes monte{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes glisse{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
+@keyframes rebond{0%{opacity:0;transform:translateY(-70px) rotate(-8deg)}60%{opacity:1;transform:translateY(8px) rotate(2deg)}80%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes pop{0%{opacity:0;transform:translateY(40px) scale(.8) rotate(-2deg)}55%{opacity:1;transform:translateY(-8px) scale(1.04) rotate(.6deg)}100%{opacity:1;transform:none}}
+@keyframes tampon{0%{opacity:0;transform:scale(3) rotate(-18deg)}65%{opacity:1;transform:scale(.88) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(2deg)}}
+@keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes roule{0%,100%{transform:translateX(-6px) rotate(-3deg)}50%{transform:translateX(9px) rotate(3deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,92,154,.65)}70%,100%{box-shadow:0 0 0 11px rgba(255,92,154,0)}}
+@keyframes remue{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg) scale(1.25)}75%{transform:rotate(18deg) scale(1.25)}}
+@keyframes eclat{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(330%) skewX(-20deg)}}
+@keyframes flotte{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,-9vh) scale(1.18)}}
+@keyframes trajet{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 11px);opacity:0}}
+@keyframes decompte{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes descend{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+
+/* décor : deux grosses taches de couleur qui flottent lentement derrière le site */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%}
+body::before{width:55vmax;height:55vmax;left:-18vmax;top:-12vmax;
+  background:radial-gradient(circle,rgba(108,71,255,.28),transparent 65%);animation:flotte 16s ease-in-out infinite}
+body::after{width:50vmax;height:50vmax;right:-16vmax;bottom:-14vmax;
+  background:radial-gradient(circle,rgba(255,92,154,.26),transparent 65%);animation:flotte 20s ease-in-out -6s infinite reverse}
+
+/* barre du haut : le logo rebondit, les boutons arrivent un par un */
+.top{animation:descend .6s ease backwards}
+.top h1{animation:rebond 1s cubic-bezier(.3,1,.4,1) .1s backwards}
+.top h1 span{transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .2s}
+.top h1 a:hover span{transform:rotate(6deg) scale(1.2);background:var(--pink);color:#fff}
+nav a{animation:pop .7s backwards;transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .25s cubic-bezier(.3,1.7,.5,1)}
+nav a:nth-child(1){animation-delay:0.25s}
+nav a:nth-child(2){animation-delay:0.34s}
+nav a:nth-child(3){animation-delay:0.43s}
+nav a:nth-child(4){animation-delay:0.52s}
+nav a:nth-child(5){animation-delay:0.61s}
+nav a:hover{transform:translateY(-4px) scale(1.05)}
+nav a:active{transform:scale(.94)}
+nav a.on{box-shadow:3px 3px 0 var(--ink);transform:translateY(-2px)}
+nav a span{display:inline-block}
+nav a:hover span{animation:remue .5s ease}
+nav.ouvert{animation:descend .3s ease backwards}
+
+/* titres : glissent, puis un trait coloré se dessine dessous */
+main>*{animation:monte .6s cubic-bezier(.2,.9,.25,1) backwards}
+h2{position:relative;display:inline-block;margin-bottom:12px;animation:glisse .7s cubic-bezier(.2,.9,.25,1) .1s backwards}
+h2::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;border-radius:9px;transform-origin:left;
+  background:linear-gradient(90deg,var(--pink),var(--lime),var(--sky));animation:trace .9s cubic-bezier(.3,.8,.3,1) .6s backwards}
+h2 span[aria-hidden]{display:inline-block;animation:roule 2.8s ease-in-out infinite}
+.muted{animation:monte .6s ease .25s backwards}
+
+/* formulaires : les champs arrivent en cascade, ils s'illuminent quand on les remplit */
+.grid>*,.bar>*{animation:monte .55s cubic-bezier(.2,.9,.25,1) backwards}
+.grid>*:nth-child(1){animation-delay:0.20s}
+.grid>*:nth-child(2){animation-delay:0.25s}
+.grid>*:nth-child(3){animation-delay:0.30s}
+.grid>*:nth-child(4){animation-delay:0.35s}
+.grid>*:nth-child(5){animation-delay:0.40s}
+.grid>*:nth-child(6){animation-delay:0.45s}
+.grid>*:nth-child(7){animation-delay:0.50s}
+.grid>*:nth-child(8){animation-delay:0.55s}
+.grid>*:nth-child(9){animation-delay:0.60s}
+.grid>*:nth-child(10){animation-delay:0.65s}
+.grid>*:nth-child(11){animation-delay:0.70s}
+.grid>*:nth-child(12){animation-delay:0.75s}
+.grid>*:nth-child(13){animation-delay:0.80s}
+.grid>*:nth-child(14){animation-delay:0.85s}
+.grid>*:nth-child(15){animation-delay:0.90s}
+.grid>*:nth-child(16){animation-delay:0.95s}
+.grid>*:nth-child(17){animation-delay:1.00s}
+.bar>*:nth-child(1){animation-delay:0.20s}
+.bar>*:nth-child(2){animation-delay:0.27s}
+.bar>*:nth-child(3){animation-delay:0.34s}
+.bar>*:nth-child(4){animation-delay:0.41s}
+.bar>*:nth-child(5){animation-delay:0.48s}
+.bar>*:nth-child(6){animation-delay:0.55s}
+input,select,textarea{transition:box-shadow .25s,border-color .25s,transform .25s cubic-bezier(.3,1.7,.5,1),background .25s}
+input:hover,select:hover,textarea:hover{border-color:var(--violet);background:#faf8ff}
+input:focus,select:focus,textarea:focus{transform:translateY(-3px);border-color:var(--violet);background:#fff;
+  box-shadow:0 0 0 4px rgba(108,71,255,.22),4px 4px 0 var(--violet)}
+label{transition:color .2s,transform .2s}
+label:focus-within{color:var(--violet)}
+
+/* boutons : reflet lumineux qui passe */
+.btn,.act button{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.3,1.7,.5,1),box-shadow .2s,background .2s}
+.btn::after,.act button::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;
+  background:rgba(255,255,255,.6);transform:translateX(-160%) skewX(-20deg)}
+.btn:hover::after,.act button:hover::after{animation:eclat .7s ease}
+.grid .btn:not(:disabled)::after{animation:eclat 2.8s ease-in-out 1.2s infinite}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
+.act button.warn:hover{background:#ff2f7e}
+
+/* cartes de trajets : arrivent en cascade, billet qui brille, tampon du prix, trajet animé */
+.trip{animation:pop .8s cubic-bezier(.2,.9,.25,1) backwards;transition:transform .25s cubic-bezier(.3,1.7,.5,1),box-shadow .25s}
+.list>*:nth-child(1) .trip{animation-delay:0.10s}
+.list>*:nth-child(2) .trip{animation-delay:0.22s}
+.list>*:nth-child(3) .trip{animation-delay:0.34s}
+.list>*:nth-child(4) .trip{animation-delay:0.46s}
+.list>*:nth-child(5) .trip{animation-delay:0.58s}
+.list>*:nth-child(6) .trip{animation-delay:0.70s}
+.list>*:nth-child(7) .trip{animation-delay:0.82s}
+.list>*:nth-child(8) .trip{animation-delay:0.94s}
+.list>*:nth-child(9) .trip{animation-delay:1.06s}
+.list>*:nth-child(10) .trip{animation-delay:1.18s}
+.list>*:nth-child(11) .trip{animation-delay:1.30s}
+.list>*:nth-child(12) .trip{animation-delay:1.42s}
+.trip:hover{transform:translate(-4px,-6px) rotate(-.6deg);box-shadow:11px 12px 0 var(--ink)}
+.when{position:relative;overflow:hidden}
+.when::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-160%) skewX(-20deg)}
+.trip:hover .when::after{animation:eclat .9s ease}
+.when b{display:inline-block;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.trip:hover .when b{transform:scale(1.2)}
+.stop:first-child i{animation:pulse 2s ease-out infinite}
+.stop i{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.trip:hover .stop i{transform:scale(1.35)}
+.leg{position:relative}
+.leg::after{content:"";position:absolute;left:-7px;top:0;width:11px;height:11px;border-radius:50%;
+  background:var(--lime);border:2px solid var(--ink);animation:trajet 2.6s ease-in-out infinite}
+.price{animation:tampon .7s cubic-bezier(.3,1,.4,1) .55s backwards;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.trip:hover .price{transform:rotate(-3deg) scale(1.15)}
+.tags li{animation:pop .6s backwards;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.tags li:nth-child(1){animation-delay:0.45s}
+.tags li:nth-child(2){animation-delay:0.55s}
+.tags li:nth-child(3){animation-delay:0.65s}
+.tags li:nth-child(4){animation-delay:0.75s}
+.tags li:hover{transform:translateY(-4px) rotate(-4deg) scale(1.08)}
+
+/* états vides et notifications */
+.empty{animation:pop .7s backwards}
+.toast{position:relative;overflow:hidden;animation:pop .6s cubic-bezier(.2,.9,.25,1) backwards}
+.toast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--lime);
+  transform-origin:left;animation:decompte 4.5s linear forwards}
+.toast.erreur::after{background:var(--pink)}
+
+/* accessibilité : si le système demande moins de mouvement, on garde seulement des fondus doux */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .top,.top h1,nav a,nav.ouvert,main>*,h2,.muted,.grid>*,.bar>*,.trip,.price,.tags li,.empty,.toast{animation:fondu .4s ease backwards!important;animation-delay:0s!important}
+  body::before,body::after,h2::after,h2 span[aria-hidden],.stop:first-child i,.leg::after,.toast::after,.skeleton,.btn::after,.act button::after{animation:none!important}
+  .trip:hover,nav a:hover,input:focus,.tags li:hover,.trip:hover .price,.trip:hover .when b,.trip:hover .stop i{transform:none}
+}

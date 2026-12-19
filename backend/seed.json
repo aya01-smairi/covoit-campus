@@ -1,0 +1,64 @@
+{
+  "description": "Données de démonstration de CoVoit Campus, chargées au premier lancement de l'API (voir backend/db.js). Modifier ce fichier puis lancer « npm run db:reset » et « npm run api » pour les réappliquer.",
+  "utilisateurs": [
+    { "cle": "yassine", "nom": "Yassine B.", "telephone": "20 000 001", "etablissement": "SUP'COM" },
+    { "cle": "salma",   "nom": "Salma K.",   "telephone": "20 000 002", "etablissement": "ENIT" },
+    { "cle": "omar",    "nom": "Omar T.",    "telephone": "20 000 003", "etablissement": "FST" }
+  ],
+  "trajets": [
+    {
+      "conducteur": "yassine",
+      "depart": "Ariana",
+      "arrivee": "SUP'COM Ghazala",
+      "point_rdv": "Station de métro Ariana",
+      "jours_depuis_aujourdhui": 1,
+      "heure_depart": "07:30",
+      "distance_km": 9,
+      "duree_min": 20,
+      "prix_place": 1.5,
+      "places_total": 3,
+      "vehicule": "Peugeot 208",
+      "bagages": "Petits sacs",
+      "fumeur": "Non",
+      "public_cible": "Mixte",
+      "remarque": "Départ à l'heure."
+    },
+    {
+      "conducteur": "salma",
+      "depart": "La Marsa",
+      "arrivee": "ENIT Belvédère",
+      "point_rdv": "Parking du TGM",
+      "jours_depuis_aujourdhui": 2,
+      "heure_depart": "07:00",
+      "distance_km": 22,
+      "duree_min": 40,
+      "prix_place": 3,
+      "places_total": 2,
+      "vehicule": "Renault Clio",
+      "bagages": "Valise acceptée",
+      "fumeur": "Non",
+      "public_cible": "Filles uniquement",
+      "remarque": ""
+    },
+    {
+      "conducteur": "omar",
+      "depart": "Sousse",
+      "arrivee": "Tunis centre",
+      "point_rdv": "Gare routière de Sousse",
+      "jours_depuis_aujourdhui": 3,
+      "heure_depart": "16:15",
+      "distance_km": 140,
+      "duree_min": 105,
+      "prix_place": 12,
+      "places_total": 4,
+      "vehicule": "Kia Picanto",
+      "bagages": "Petits sacs",
+      "fumeur": "Non",
+      "public_cible": "Mixte",
+      "remarque": "Retour du week-end."
+    }
+  ],
+  "reservations": [
+    { "trajet": 1, "passager": "omar", "nb_places": 1 }
+  ]
+}
